@@ -33,23 +33,43 @@
             android:textSize="18sp"/>
     </RadioGroup>
 
-    <!-- 2. 金额输入 -->
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/tilAmount"
+    <!-- 2. 金额输入 (修改版：右边加了拍照按钮) -->
+    <LinearLayout
+        android:id="@+id/llAmountContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="请输入金额"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
         android:layout_marginTop="20dp"
         app:layout_constraintTop_toBottomOf="@+id/rgType">
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etAmount"
-            android:layout_width="match_parent"
+        <!-- 输入框 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilAmount"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:inputType="numberDecimal"
-            android:textSize="24sp"
-            android:textStyle="bold"/>
-    </com.google.android.material.textfield.TextInputLayout>
+            android:layout_weight="1"
+            android:hint="请输入金额">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:textSize="24sp"
+                android:textStyle="bold"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- 拍照按钮 -->
+        <ImageButton
+            android:id="@+id/btnOCR"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="10dp"
+            android:src="@android:drawable/ic_menu_camera"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="拍照识别" />
+    </LinearLayout>
 
     <!-- 3. 分类输入 (简单起见先用输入框，也可以换Spinner) -->
     <com.google.android.material.textfield.TextInputLayout
@@ -58,7 +78,7 @@
         android:layout_height="wrap_content"
         android:hint="分类 (如: 餐饮/交通)"
         android:layout_marginTop="10dp"
-        app:layout_constraintTop_toBottomOf="@+id/tilAmount">
+        app:layout_constraintTop_toBottomOf="@+id/llAmountContainer">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etCategory"

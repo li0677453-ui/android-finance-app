@@ -49,6 +49,30 @@ class MineFragment : Fragment() {
             }
         }
 
+
+        // 1. 找到输入框和按钮
+        val etBudget = view.findViewById<android.widget.EditText>(R.id.etBudget)
+        val btnSaveBudget = view.findViewById<android.widget.Button>(R.id.btnSaveBudget)
+
+        // 2. 读取之前保存的预算 (如果有的话)
+        val prefs = requireContext().getSharedPreferences("app_prefs", android.content.Context.MODE_PRIVATE)
+        val savedBudget = prefs.getFloat("monthly_budget", 0f)
+
+        // 如果之前存过，就显示出来
+        if (savedBudget > 0) {
+            etBudget.setText(savedBudget.toString())
+        }
+
+        // 3. 点击保存按钮
+        btnSaveBudget.setOnClickListener {
+            val budgetStr = etBudget.text.toString()
+            if (budgetStr.isNotEmpty()) {
+                // 保存到手机本地存储 (SharedPreferences)
+                prefs.edit().putFloat("monthly_budget", budgetStr.toFloat()).apply()
+                android.widget.Toast.makeText(context, "预算已设置为 $budgetStr", android.widget.Toast.LENGTH_SHORT).show()
+            }
+        }
+
         return view
     }
 }
