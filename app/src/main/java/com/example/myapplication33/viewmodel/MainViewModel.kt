@@ -31,7 +31,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             recordDao.deleteRecord(record)
         }
     }
-
+    val expenseStats: LiveData<List<com.example.myapplication33.data.ExpenseStat>> = recordDao.getExpenseStats().asLiveData()
     // 4. 获取统计数据 (用于图表)
     // 这里我们简单起见，先把 Flow 转 LiveData
     // 实际项目中可能需要在 Fragment 里去 collect flow，但 LiveData 对新手更友好

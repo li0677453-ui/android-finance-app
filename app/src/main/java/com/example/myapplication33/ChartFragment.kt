@@ -1,59 +1,60 @@
-package com.example.myapplication33
+package com.example.myapplication33 // ⚠️ 保留你的包名
 
+import android.graphics.Color
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import com.example.myapplication33.viewmodel.MainViewModel
+import com.github.mikephil.charting.charts.PieChart
+import com.github.mikephil.charting.data.PieData
+import com.github.mikephil.charting.data.PieDataSet
+import com.github.mikephil.charting.data.PieEntry
+import com.github.mikephil.charting.utils.ColorTemplate
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [ChartFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class ChartFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
+    private val viewModel: MainViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_chart, container, false)
-    }
+        val view = inflater.inflate(R.layout.fragment_chart, container, false)
+        val pieChart = view.findViewById<PieChart>(R.id.pieChart)
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment ChartFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            ChartFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
+        // 观察统计数据
+        viewModel.expenseStats.observe(viewLifecycleOwner) { stats ->
+            // 如果没有数据，就不画了
+            if (stats.isEmpty()) return@observe
+
+            // 1. 准备数据点
+            val entries = ArrayList<PieEntry>()
+            for (stat in stats) {
+                // stat.total 是 double，转成 float
+                entries.add(PieEntry(stat.total.toFloat(), stat.category))
             }
+
+            // 2. 设置样式
+            val dataSet = PieDataSet(entries, "")
+            dataSet.colors = ColorTemplate.MATERIAL_COLORS.toList() // 使用多彩颜色
+            dataSet.valueTextSize = 16f
+            dataSet.valueTextColor = Color.WHITE
+
+            // 3. 填充数据
+            val data = PieData(dataSet)
+            pieChart.data = data
+
+            // 4. 美化图表
+            pieChart.description.isEnabled = false // 不显示描述
+            pieChart.centerText = "总支出"
+            pieChart.setCenterTextSize(20f)
+            pieChart.animateY(1000) // 动画效果
+            pieChart.invalidate() // 刷新显示
+        }
+
+        return view
     }
 }

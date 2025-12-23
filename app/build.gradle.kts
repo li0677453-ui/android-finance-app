@@ -56,4 +56,5 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.0")
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.0")
     implementation("androidx.fragment:fragment-ktx:1.6.2")
+    implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
 }
