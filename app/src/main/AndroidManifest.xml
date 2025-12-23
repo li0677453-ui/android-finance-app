@@ -10,18 +10,20 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication33">
+        <activity
+            android:name=".AddRecordActivity"
+            android:exported="false" />
         <!-- 1. 主页：注意 exported="false" -->
         <activity
             android:name=".MainActivity"
-            android:exported="false" />
-
-        <!-- 2. 启动页：它是入口，所以有 intent-filter -->
+            android:exported="false" /> <!-- 2. 启动页：它是入口，所以有 intent-filter -->
         <activity
             android:name=".SplashActivity"
             android:exported="true"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar"> <!-- 可选：防止启动页有标题栏 -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>

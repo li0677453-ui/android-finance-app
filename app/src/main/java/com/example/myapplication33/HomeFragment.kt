@@ -22,9 +22,9 @@ class HomeFragment : Fragment() {
 
         // 设置点击事件：跳转到记账页面 (AddRecordActivity)
         fab.setOnClickListener {
-            // 这里还没创建 AddRecordActivity，先注释掉，或者是创建后再解开
-            // val intent = Intent(activity, AddRecordActivity::class.java)
-            // startActivity(intent)
+
+            val intent = Intent(activity, AddRecordActivity::class.java)
+            startActivity(intent)
         }
 
         return view
